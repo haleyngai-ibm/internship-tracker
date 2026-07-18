@@ -1,0 +1,382 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@100;200;300&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+
+// ── Design tokens ────────────────────────────────────────────────────────────
+:root {
+  --ibm-blue: #0F62FE;
+  --ibm-blue-hover: #0050E6;
+  --ibm-blue-10: #EDF5FF;
+  --ibm-blue-20: #D0E2FF;
+  --ibm-blue-60: #0043CE;
+  --ibm-gray-10: #F4F4F4;
+  --ibm-gray-20: #E0E0E0;
+  --ibm-gray-30: #C6C6C6;
+  --ibm-gray-50: #8D8D8D;
+  --ibm-gray-70: #525252;
+  --ibm-gray-90: #262626;
+  --ibm-gray-100: #161616;
+  --ibm-white: #FFFFFF;
+  --ibm-green-40: #42BE65;
+  --ibm-yellow-30: #F1C21B;
+  --ibm-red-50: #FA4D56;
+  --ibm-purple-60: #8A3FFC;
+
+  // Glass material system — blue/white only
+  --glass-bg:            rgba(255, 255, 255, 0.55);
+  --glass-bg-deep:       rgba(255, 255, 255, 0.35);
+  --glass-border:        rgba(255, 255, 255, 0.7);
+  --glass-border-subtle: rgba(255, 255, 255, 0.4);
+  --glass-shadow:        0 8px 32px rgba(15, 98, 254, 0.10), 0 2px 8px rgba(0,0,0,0.06);
+  --glass-shadow-hover:  0 16px 48px rgba(15, 98, 254, 0.18), 0 4px 16px rgba(0,0,0,0.10);
+  --blur-sm: blur(8px);
+  --blur-md: blur(16px);
+  --blur-lg: blur(24px);
+}
+
+// ── Base reset ───────────────────────────────────────────────────────────────
+* {
+  font-family: 'IBM Plex Sans', sans-serif;
+  box-sizing: border-box;
+}
+
+// ── Background animation — blue → white only ──────────────────────────────────
+@keyframes meshDrift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes orb1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(40px, -60px) scale(1.1); }
+  66%       { transform: translate(-30px, 40px) scale(0.95); }
+}
+@keyframes orb2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(-50px, 30px) scale(1.08); }
+  66%       { transform: translate(60px, -40px) scale(0.92); }
+}
+@keyframes orb3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%       { transform: translate(30px, 50px) scale(1.12); }
+}
+
+body {
+  margin: 0;
+  color: var(--ibm-gray-100);
+  min-height: 100vh;
+  // Blue → white animated gradient — no other hues
+  background: linear-gradient(
+    135deg,
+    #dbeafe 0%,
+    #eff6ff 20%,
+    #ffffff 45%,
+    #eff6ff 70%,
+    #dbeafe 100%
+  );
+  background-size: 400% 400%;
+  animation: meshDrift 18s ease infinite;
+  position: relative;
+
+  // Subtle grain texture (monochrome — does not add colour)
+  &::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 200px 200px;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+  }
+}
+
+// ── Decorative orbs — IBM blue only ──────────────────────────────────────────
+.app-container {
+  display: flex;
+  min-height: 100vh;
+  position: relative;
+
+  // Orb 1 — blue, top-left
+  &::before {
+    content: '';
+    position: fixed;
+    top: -140px;
+    left: 40px;
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(15,98,254,0.18) 0%, rgba(69,137,255,0.08) 50%, transparent 75%);
+    animation: orb1 16s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(2px);
+  }
+
+  // Orb 2 — blue, bottom-right
+  &::after {
+    content: '';
+    position: fixed;
+    bottom: -100px;
+    right: 60px;
+    width: 560px;
+    height: 560px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(15,98,254,0.14) 0%, rgba(69,137,255,0.06) 50%, transparent 75%);
+    animation: orb2 20s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(2px);
+  }
+}
+
+// Orb 3 — blue, centre-right
+.main-content::before {
+  content: '';
+  position: fixed;
+  top: 30%;
+  right: -80px;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(15,98,254,0.10) 0%, rgba(69,137,255,0.05) 50%, transparent 75%);
+  animation: orb3 24s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(2px);
+}
+
+// ── Main content area ─────────────────────────────────────────────────────────
+.main-content {
+  flex: 1;
+  margin-left: 256px;
+  min-height: 100vh;
+  background: transparent;
+  position: relative;
+  z-index: 1;
+}
+
+// ── Mobile responsive ─────────────────────────────────────────────────────────
+@media (max-width: 768px) {
+  .main-content {
+    margin-left: 0;
+    padding-top: 48px;
+  }
+}
+
+.page-wrapper {
+  padding: 2rem;
+  max-width: 1200px;
+  position: relative;
+  z-index: 1;
+}
+
+.page-header {
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(255,255,255,0.5);
+
+  h1 {
+    font-size: 1.75rem;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 300;
+    color: var(--ibm-gray-100);
+    margin: 0 0 0.25rem 0;
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    font-size: 0.875rem;
+    color: var(--ibm-gray-70);
+    margin: 0;
+  }
+}
+
+// ── Shared modal styles ───────────────────────────────────────────────────────
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 20, 40, 0.35);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+// Carbon modal: sharp corners, glass background
+.modal-dialog {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 0;
+  width: 540px;
+  max-width: 95vw;
+  box-shadow:
+    0 24px 48px rgba(15, 98, 254, 0.14),
+    0 4px 16px rgba(0,0,0,0.08),
+    inset 0 1px 0 rgba(255,255,255,0.9);
+  overflow: hidden;
+}
+
+.modal-dialog--narrow { max-width: 420px; }
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.125rem 1.5rem;
+  background: #0f62fe;
+  color: #fff;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+
+  h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+  }
+
+  &--danger {
+    background: #a2191f;
+  }
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.25rem;
+  cursor: pointer;
+  padding: 0.25rem 0.375rem;
+  opacity: 0.8;
+  border-radius: 0;
+  transition: opacity 0.15s, background 0.15s;
+  line-height: 1;
+
+  &:hover {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.18);
+  }
+}
+
+.modal-body {
+  padding: 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.modal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+
+  &--full { grid-column: 1 / -1; }
+
+  label {
+    font-size: 0.75rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 200;
+    color: #525252;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  // Carbon-style inputs: sharp, bottom-border focus
+  input, select, textarea {
+    padding: 0.5625rem 1rem;
+    border: none;
+    border-bottom: 1px solid #8d8d8d;
+    border-radius: 0;
+    font-size: 0.875rem;
+    font-family: 'IBM Plex Sans', sans-serif;
+    color: #161616;
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(4px);
+    transition: border-color 0.15s, background 0.15s;
+
+    &:focus {
+      outline: 2px solid #0f62fe;
+      outline-offset: -2px;
+      border-bottom-color: #0f62fe;
+      background: rgba(255,255,255,0.88);
+    }
+
+    &::placeholder { color: #a8a8a8; }
+  }
+
+  textarea { resize: vertical; min-height: 70px; }
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0;
+  border-top: 1px solid rgba(224,224,224,0.6);
+  background: rgba(255,255,255,0.3);
+}
+
+.confirm-body {
+  padding: 1.5rem;
+
+  p {
+    margin: 0;
+    font-size: 0.9375rem;
+    color: #161616;
+    line-height: 1.5;
+  }
+}
+
+// ── Shared button styles (Carbon) ─────────────────────────────────────────────
+.btn-secondary {
+  background: rgba(255,255,255,0.8);
+  border: 1px solid #c6c6c6;
+  border-radius: 0;
+  padding: 0.8125rem 1.5rem;
+  font-size: 0.875rem;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-weight: 400;
+  color: #161616;
+  cursor: pointer;
+  transition: background 0.15s;
+
+  &:hover { background: #e8e8e8; }
+  &:disabled { opacity: 0.45; cursor: not-allowed; }
+}
+
+.btn-primary {
+  background: #0f62fe;
+  border: 1px solid transparent;
+  border-radius: 0;
+  padding: 0.8125rem 1.5rem;
+  font-size: 0.875rem;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-weight: 500;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.15s;
+
+  &:hover { background: #0050e6; }
+  &:active { background: #0043ce; }
+  &:disabled { opacity: 0.45; cursor: not-allowed; background: #0f62fe; }
+}
+
+.btn-danger {
+  background: #a2191f;
+  border: 1px solid transparent;
+  border-radius: 0;
+  padding: 0.8125rem 1.5rem;
+  font-size: 0.875rem;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-weight: 500;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.15s;
+
+  &:hover { background: #c21e25; }
+  &:active { background: #750e13; }
+}

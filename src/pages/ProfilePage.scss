@@ -1,0 +1,237 @@
+.profile-page {
+  padding: 2.5rem 2rem 3rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.profile-page__header {
+  margin-bottom: 2rem;
+
+  h1 {
+    font-size: 1.75rem;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 300;
+    color: #161616;
+    margin: 0 0 0.25rem 0;
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    font-size: 0.875rem;
+    color: #525252;
+    margin: 0;
+  }
+}
+
+// ── Two-column layout ────────────────────────────────────────────────────────
+.profile-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+// ── Left: photo card ─────────────────────────────────────────────────────────
+.profile-photo-card {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 2px;
+  padding: 2rem 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: center;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  position: sticky;
+  top: 1.5rem;
+
+  &__avatar-wrap {
+    position: relative;
+    margin-bottom: 0.75rem;
+  }
+
+  &__avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0f62fe 0%, #4589ff 100%);
+    color: #fff;
+    font-size: 1.75rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 3px solid #d0e2ff;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    span { line-height: 1; }
+  }
+
+  &__change-btn {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #0f62fe;
+    color: #fff;
+    border: 2px solid #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+
+    &:hover { background: #0050e6; }
+  }
+
+  &__name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #161616;
+    line-height: 1.3;
+  }
+
+  &__role {
+    font-size: 0.8125rem;
+    color: #525252;
+    line-height: 1.3;
+  }
+
+  &__team {
+    font-size: 0.8125rem;
+    color: #525252;
+    line-height: 1.3;
+  }
+
+  &__email {
+    margin-top: 0.25rem;
+    font-size: 0.8125rem;
+    color: #0f62fe;
+    text-decoration: none;
+    word-break: break-all;
+
+    &:hover { text-decoration: underline; }
+  }
+
+  &__linkedin {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.8125rem;
+    color: #0a66c2;
+    text-decoration: none;
+    font-weight: 500;
+    margin-top: 0.25rem;
+
+    &:hover { text-decoration: underline; }
+  }
+}
+
+// ── Right: edit form card ────────────────────────────────────────────────────
+.profile-form-card {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 2px;
+  padding: 1.75rem;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+
+  &__title {
+    font-size: 0.875rem;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 400;
+    color: #161616;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid #e8e8e8;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0;
+    margin-top: 1.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid #e8e8e8;
+    flex-wrap: wrap;
+    row-gap: 0.5rem;
+  }
+
+  &__saved-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.8125rem;
+    color: #0e6027;
+    font-weight: 500;
+    margin-right: auto;
+    background: #defbe6;
+    padding: 0.3rem 0.75rem;
+    border-radius: 2px;
+  }
+}
+
+.profile-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem 1.5rem;
+}
+
+.profile-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+
+  &:last-child { grid-column: 1 / -1; }
+
+  label {
+    font-size: 0.75rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 200;
+    color: #525252;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  input {
+    padding: 0.5625rem 1rem;
+    border: none;
+    border-bottom: 1px solid #8d8d8d;
+    border-radius: 0;
+    font-size: 0.875rem;
+    font-family: 'IBM Plex Sans', sans-serif;
+    color: #161616;
+    background: #f4f4f4;
+    transition: border-color 0.15s;
+    width: 100%;
+
+    &:focus {
+      outline: 2px solid #0f62fe;
+      outline-offset: -2px;
+      border-bottom-color: #0f62fe;
+    }
+
+    &::placeholder { color: #a8a8a8; }
+  }
+}
+
+// ── Responsive ───────────────────────────────────────────────────────────────
+@media (max-width: 720px) {
+  .profile-layout { grid-template-columns: 1fr; }
+  .profile-photo-card { position: static; }
+  .profile-form-grid { grid-template-columns: 1fr; }
+  .profile-form-field:last-child { grid-column: auto; }
+}

@@ -77,8 +77,7 @@ const noteToInsert = (n: Note): DB['notes']['Insert'] => ({
 export async function fetchTasks(client: SupaClient): Promise<Task[]> {
   const { data, error } = await client
     .from('tasks')
-    .select('*')
-    .order('created_at', { ascending: true });
+    .select('*');
   if (error) throw error;
   return (data ?? []).map(rowToTask);
 }
@@ -113,8 +112,7 @@ export async function deleteTask(client: SupaClient, id: string): Promise<void> 
 export async function fetchContacts(client: SupaClient): Promise<NetworkContact[]> {
   const { data, error } = await client
     .from('contacts')
-    .select('*')
-    .order('created_at', { ascending: true });
+    .select('*');
   if (error) throw error;
   return (data ?? []).map(rowToContact);
 }
@@ -149,8 +147,7 @@ export async function deleteContact(client: SupaClient, id: string): Promise<voi
 export async function fetchNotes(client: SupaClient): Promise<Note[]> {
   const { data, error } = await client
     .from('notes')
-    .select('*')
-    .order('created_at', { ascending: false });
+    .select('*');
   if (error) throw error;
   return (data ?? []).map(rowToNote);
 }
